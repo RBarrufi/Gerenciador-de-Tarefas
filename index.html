@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>Um passo — suas tarefas</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Um passo, início">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>um passo</span>
+      </a>
+      <span class="today-label" id="today-label"></span>
+    </header>
+
+    <main class="workspace">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> SEU ESPAÇO DE FOCO</p>
+        <h1 id="page-title">Um passo<br><em>de cada vez.</em></h1>
+        <p class="intro-copy">Tire as ideias da cabeça. O próximo passo começa aqui.</p>
+      </section>
+
+      <section class="task-panel" aria-label="Lista de tarefas">
+        <form class="task-form" id="task-form">
+          <label class="visually-hidden" for="task-input">Escreva uma tarefa</label>
+          <span class="input-plus" aria-hidden="true">+</span>
+          <input id="task-input" name="task" type="text" placeholder="O que precisa ser feito?" maxlength="180" autocomplete="off" required>
+          <button class="add-button" type="submit"><span>Adicionar</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+        </form>
+
+        <div class="list-toolbar">
+          <div class="list-heading">
+            <h2>Suas tarefas</h2>
+            <span class="task-count" id="task-count" aria-live="polite">0</span>
+          </div>
+          <div class="filters" role="group" aria-label="Filtrar tarefas">
+            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Todas</button>
+            <button class="filter-button" type="button" data-filter="pending" aria-pressed="false">Pendentes</button>
+            <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Concluídas</button>
+          </div>
+        </div>
+
+        <ul class="task-list" id="task-list" aria-live="polite" aria-relevant="additions removals text"></ul>
+        <div class="empty-state" id="empty-state">
+          <span class="empty-icon" aria-hidden="true"><span></span></span>
+          <p class="empty-title">Tudo começa com uma ideia.</p>
+          <p class="empty-copy">Adicione sua primeira tarefa acima.</p>
+        </div>
+
+        <footer class="list-footer">
+          <span class="progress-label" id="progress-label">Nenhuma tarefa por aqui ainda</span>
+          <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
+        </footer>
+      </section>
+
+      <p class="bottom-note"><span aria-hidden="true">✳</span> Pequenos passos também levam longe.</p>
+    </main>
+  </div>
+</body>
+</html>
